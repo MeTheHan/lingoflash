@@ -1,8 +1,8 @@
-import { LANGUAGES } from '../shared/languages';
+import { LANGUAGES, normalizeLangCode } from '../shared/languages';
 import { applyI18nToDocument, t } from '../shared/i18n';
-import type { ExtensionMessage } from '../shared/messages';
+import type { DetectLanguageResponse, ExtensionMessage } from '../shared/messages';
 import { getSettings, isDomainInList, saveSettings, toggleAutoTranslateDomain } from '../shared/storage';
-import type { EngineId, PageStats } from '../shared/types';
+import type { EngineId, PageStats, TranslateBatchResponse } from '../shared/types';
 
 const domainLabel = document.getElementById('domain-label') as HTMLParagraphElement;
 const toggleBtn = document.getElementById('toggle-btn') as HTMLButtonElement;
@@ -19,6 +19,22 @@ const statsMeta = document.getElementById('stats-meta') as HTMLSpanElement;
 const optionsBtn = document.getElementById('options-btn') as HTMLButtonElement;
 const openOptionsLink = document.getElementById('open-options-link') as HTMLAnchorElement;
 
+// Tabs & Manual Translator elements
+const tabBar = document.querySelector('.tab-bar') as HTMLDivElement;
+const tabBtnPage = document.getElementById('tab-btn-page') as HTMLButtonElement;
+const tabBtnText = document.getElementById('tab-btn-text') as HTMLButtonElement;
+const panelPage = document.getElementById('panel-page') as HTMLElement;
+const panelText = document.getElementById('panel-text') as HTMLElement;
+const manualSrcSelect = document.getElementById('manual-src-lang') as HTMLSelectElement;
+const manualTgtSelect = document.getElementById('manual-tgt-lang') as HTMLSelectElement;
+const swapLangsBtn = document.getElementById('swap-langs-btn') as HTMLButtonElement;
+const manualInput = document.getElementById('manual-input') as HTMLTextAreaElement;
+const manualOutput = document.getElementById('manual-output') as HTMLDivElement;
+const manualCharCount = document.getElementById('manual-char-count') as HTMLSpanElement;
+const manualMeta = document.getElementById('manual-meta') as HTMLSpanElement;
+const manualClearBtn = document.getElementById('manual-clear-btn') as HTMLButtonElement;
+const manualCopyBtn = document.getElementById('manual-copy-btn') as HTMLButtonElement;
+
 let activeTabId: number | null = null;
 let activeHostname = '';
 let currentStats: PageStats = {
@@ -32,12 +48,45 @@ let currentStats: PageStats = {
 
 function populateLanguages(selected: string): void {
   targetLangSelect.innerHTML = '';
+  manualTgtSelect.innerHTML = '';
+  manualSrcSelect.innerHTML = '';
+
+  const autoOpt = document.createElement('option');
+  autoOpt.value = 'auto';
+  autoOpt.textContent = t('autoDetect');
+  manualSrcSelect.appendChild(autoOpt);
+
   for (const lang of LANGUAGES) {
     const opt = document.createElement('option');
     opt.value = lang.code;
     opt.textContent = `${lang.nativeName} (${lang.name})`;
     if (lang.code === selected) opt.selected = true;
     targetLangSelect.appendChild(opt);
+
+    const srcOpt = document.createElement('option');
+    srcOpt.value = lang.code;
+    srcOpt.textContent = lang.nativeName;
+    manualSrcSelect.appendChild(srcOpt);
+
+    const tgtOpt = document.createElement('option');
+    tgtOpt.value = lang.code;
+    tgtOpt.textContent = lang.nativeName;
+    if (lang.code === selected) tgtOpt.selected = true;
+    manualTgtSelect.appendChild(tgtOpt);
+  }
+}
+
+function switchTab(tab: 'page' | 'text'): void {
+  const isText = tab === 'text';
+  tabBar.classList.toggle('is-text', isText);
+  tabBtnPage.classList.toggle('active', !isText);
+  tabBtnText.classList.toggle('active', isText);
+  tabBtnPage.setAttribute('aria-selected', String(!isText));
+  tabBtnText.setAttribute('aria-selected', String(isText));
+  panelPage.classList.toggle('hidden', isText);
+  panelText.classList.toggle('hidden', !isText);
+  if (isText) {
+    window.setTimeout(() => manualInput.focus(), 40);
   }
 }
 
@@ -85,6 +134,7 @@ async function sendToActiveTab(message: ExtensionMessage): Promise<PageStats | n
 
 async function init(): Promise<void> {
   applyI18nToDocument();
+  manualInput.placeholder = t('manualPlaceholder');
   const settings = await getSettings();
   populateLanguages(settings.targetLang);
   engineSelect.value = settings.engine;
@@ -107,6 +157,8 @@ async function init(): Promise<void> {
     domainLabel.textContent = t('unsupportedPage');
     toggleBtn.disabled = true;
     autoSiteRow.style.display = 'none';
+    // Automatically open Manual Text Translator on chrome:// or New Tab pages!
+    switchTab('text');
   }
 }
 
@@ -179,6 +231,150 @@ const openOptions = (e?: Event) => {
 
 optionsBtn.addEventListener('click', openOptions);
 openOptionsLink.addEventListener('click', openOptions);
+
+tabBtnPage.addEventListener('click', () => switchTab('page'));
+tabBtnText.addEventListener('click', () => switchTab('text'));
+
+// Live Manual Text Translator (260ms debounce + instant Ctrl+Enter + Swap)
+let manualTimer: number | null = null;
+let manualReqSeq = 0;
+let lastManualTranslation = '';
+
+async function runManualTranslate(): Promise<void> {
+  const text = manualInput.value.trim();
+  manualCharCount.textContent = String(manualInput.value.length);
+  manualClearBtn.classList.toggle('hidden', text.length === 0);
+
+  if (!text) {
+    lastManualTranslation = '';
+    manualOutput.textContent = t('manualResultPlaceholder');
+    manualOutput.className = 'manual-output placeholder';
+    manualMeta.textContent = '';
+    manualCopyBtn.classList.add('hidden');
+    return;
+  }
+
+  const reqId = ++manualReqSeq;
+  manualOutput.className = 'manual-output';
+  if (!lastManualTranslation) {
+    manualOutput.textContent = t('translating');
+  }
+
+  try {
+    const srcLang = manualSrcSelect.value;
+    let tgtLang = manualTgtSelect.value;
+    let detectedTag = '';
+
+    // Auto-flip if source is auto and text is already in target language
+    if (srcLang === 'auto') {
+      try {
+        const det = (await chrome.runtime.sendMessage({
+          type: 'DETECT_LANGUAGE',
+          payload: { text },
+        } satisfies ExtensionMessage)) as DetectLanguageResponse | undefined;
+        if (det?.lang) {
+          const detBase = normalizeLangCode(det.lang);
+          const tgtBase = normalizeLangCode(tgtLang);
+          if (detBase === tgtBase) {
+            tgtLang = tgtBase === 'en' ? 'es' : 'en';
+          }
+          detectedTag = `${detBase.toUpperCase()} → ${normalizeLangCode(tgtLang).toUpperCase()} · `;
+        }
+      } catch {
+        // Non-fatal
+      }
+    }
+
+    const res = (await chrome.runtime.sendMessage({
+      type: 'TRANSLATE_BATCH',
+      payload: {
+        texts: [text],
+        sourceLang: srcLang,
+        targetLang: tgtLang,
+        engine: engineSelect.value as EngineId,
+      },
+    } satisfies ExtensionMessage)) as TranslateBatchResponse | undefined;
+
+    if (reqId !== manualReqSeq) return;
+    if (!res || res.error) {
+      throw new Error(res?.error || t('translationError'));
+    }
+
+    const translated = res.translations[0] ?? text;
+    lastManualTranslation = translated;
+    manualOutput.textContent = translated;
+    manualOutput.className = 'manual-output';
+    manualMeta.textContent = `${detectedTag}${res.latencyMs}ms · ${res.engineUsed.toUpperCase()}`;
+    manualCopyBtn.classList.remove('hidden');
+  } catch (err) {
+    if (reqId !== manualReqSeq) return;
+    manualOutput.textContent = err instanceof Error ? err.message : t('translationError');
+    manualOutput.className = 'manual-output error';
+    manualCopyBtn.classList.add('hidden');
+  }
+}
+
+function scheduleManualTranslate(delayMs = 260): void {
+  if (manualTimer !== null) window.clearTimeout(manualTimer);
+  manualTimer = window.setTimeout(() => {
+    manualTimer = null;
+    void runManualTranslate();
+  }, delayMs);
+}
+
+manualInput.addEventListener('input', () => {
+  manualCharCount.textContent = String(manualInput.value.length);
+  manualClearBtn.classList.toggle('hidden', manualInput.value.length === 0);
+  scheduleManualTranslate(260);
+});
+
+manualInput.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    if (manualTimer !== null) {
+      window.clearTimeout(manualTimer);
+      manualTimer = null;
+    }
+    void runManualTranslate();
+  }
+});
+
+manualSrcSelect.addEventListener('change', () => void runManualTranslate());
+manualTgtSelect.addEventListener('change', () => void runManualTranslate());
+
+swapLangsBtn.addEventListener('click', () => {
+  const prevSrc = manualSrcSelect.value;
+  const prevTgt = manualTgtSelect.value;
+  if (prevSrc !== 'auto') {
+    manualSrcSelect.value = prevTgt;
+    manualTgtSelect.value = prevSrc;
+  } else {
+    manualSrcSelect.value = prevTgt;
+    manualTgtSelect.value = normalizeLangCode(prevTgt) === 'en' ? 'tr' : 'en';
+  }
+  if (lastManualTranslation) {
+    manualInput.value = lastManualTranslation;
+    lastManualTranslation = '';
+  }
+  void runManualTranslate();
+});
+
+manualClearBtn.addEventListener('click', () => {
+  manualInput.value = '';
+  lastManualTranslation = '';
+  void runManualTranslate();
+  manualInput.focus();
+});
+
+manualCopyBtn.addEventListener('click', () => {
+  if (!lastManualTranslation) return;
+  void navigator.clipboard.writeText(lastManualTranslation).then(() => {
+    manualCopyBtn.textContent = t('copied');
+    window.setTimeout(() => {
+      manualCopyBtn.textContent = t('copy');
+    }, 1500);
+  });
+});
 
 // Subtle cursor-tracking specular spotlight + 3D micro-tilt + live drifting aura orb
 for (const el of document.querySelectorAll<HTMLElement>('.glass-interactive')) {

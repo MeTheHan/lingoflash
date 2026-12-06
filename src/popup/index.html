@@ -34,7 +34,22 @@
         </button>
       </header>
 
-      <main class="content">
+      <div class="tab-bar-wrap">
+        <div class="tab-bar" role="tablist">
+          <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-btn-page" class="tab-btn active" aria-selected="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-i18n="tabPage">Page</span>
+          </button>
+          <button type="button" role="tab" id="tab-btn-text" class="tab-btn" aria-selected="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+            <span data-i18n="tabText">Text</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: FULL-PAGE TRANSLATION -->
+      <main class="content" id="panel-page">
         <button id="toggle-btn" class="primary-btn glass-interactive">
           <span class="btn-sheen" aria-hidden="true"></span>
           <span class="btn-inner">
@@ -108,8 +123,44 @@
         </div>
       </main>
 
+      <!-- TAB 2: MANUAL TEXT TRANSLATOR -->
+      <main class="content hidden" id="panel-text">
+        <div class="lang-pair-bar glass-panel glass-interactive">
+          <div class="select-wrap lang-half">
+            <select id="manual-src-lang"></select>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <button type="button" id="swap-langs-btn" class="swap-btn" data-i18n-title="swapLangs" title="Swap languages" aria-label="Swap languages">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4" />
+              <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </button>
+          <div class="select-wrap lang-half">
+            <select id="manual-tgt-lang"></select>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="glass-panel manual-box glass-interactive">
+          <textarea id="manual-input" rows="4" spellcheck="false" placeholder="Type or paste text to translate…"></textarea>
+          <div class="manual-box-bar">
+            <span id="manual-char-count" class="char-count">0</span>
+            <button type="button" id="manual-clear-btn" class="mini-btn hidden" data-i18n="clearText">Clear</button>
+          </div>
+        </div>
+
+        <div class="glass-panel manual-result-box glass-interactive">
+          <div id="manual-output" class="manual-output placeholder" data-i18n="manualResultPlaceholder">Translation appears here instantly…</div>
+          <div class="manual-box-bar">
+            <span id="manual-meta" class="char-count"></span>
+            <button type="button" id="manual-copy-btn" class="mini-btn hidden" data-i18n="copy">Copy</button>
+          </div>
+        </div>
+      </main>
+
       <footer class="footer">
-        <span id="stats-meta" data-i18n="footerMeta">v1.5 · Open Source</span>
+        <span id="stats-meta" data-i18n="footerMeta">v1.6 · Open Source</span>
         <a href="#" id="open-options-link">
           <span data-i18n="apiAndCache">API &amp; Cache</span>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>

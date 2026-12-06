@@ -213,10 +213,203 @@ body::after {
 }
 
 .content {
-  padding: 4px 16px 14px;
+  padding: 6px 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 11px;
+}
+
+.content.hidden,
+.hidden {
+  display: none !important;
+}
+
+/* Segmented Aura Tab Bar */
+.tab-bar-wrap {
+  padding: 0 16px 8px;
+}
+
+.tab-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.28), rgba(56, 189, 248, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.28s var(--ease-spring);
+  pointer-events: none;
+}
+
+.tab-bar.is-text .tab-indicator {
+  transform: translateX(100%);
+}
+
+.tab-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: 600 12px/1 inherit;
+  cursor: pointer;
+  border-radius: 9px;
+  transition: color 0.18s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  color: var(--text);
+}
+
+/* Manual Translator */
+.lang-pair-bar {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 8px;
+}
+
+.lang-half {
+  flex: 1;
+  min-width: 0;
+}
+
+.lang-half select {
+  width: 100%;
+  appearance: none;
+  padding: 6px 22px 6px 8px;
+  border-radius: 8px;
+  background: rgba(7, 9, 15, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.lang-half select:focus {
+  border-color: rgba(56, 189, 248, 0.65);
+}
+
+.lang-half select option {
+  background: #0d1220;
+  color: #f3f6fc;
+}
+
+.swap-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.16s ease, background 0.16s ease, transform 0.25s var(--ease-spring);
+}
+
+.swap-btn:hover {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  transform: rotate(180deg);
+}
+
+.manual-box,
+.manual-result-box {
+  padding: 10px 11px 8px;
+  gap: 7px;
+}
+
+.manual-box textarea {
+  width: 100%;
+  resize: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: 400 13px/1.5 inherit;
+  outline: none;
+  min-height: 78px;
+}
+
+.manual-box textarea::placeholder {
+  color: rgba(214, 224, 245, 0.36);
+}
+
+.manual-result-box {
+  background: rgba(56, 189, 248, 0.045);
+  border-color: rgba(56, 189, 248, 0.14);
+}
+
+.manual-output {
+  min-height: 72px;
+  max-height: 135px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  word-break: break-word;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.manual-output.placeholder {
+  color: rgba(214, 224, 245, 0.36);
+  user-select: none;
+}
+
+.manual-output.error {
+  color: #fda4af;
+}
+
+.manual-box-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+}
+
+.char-count {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.mini-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.mini-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 /* Primary Glass CTA with Aura Glow & Light Sheen */

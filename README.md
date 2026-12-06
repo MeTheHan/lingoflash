@@ -6,7 +6,7 @@
 
 Translate any website into your browser's language without waiting for sites to add localization—and without breaking React, Vue, Next.js, or Shadow DOM layouts.
 
-[![Version](https://img.shields.io/badge/version-1.5.1-38bdf8?style=flat-square)](https://github.com/MeTheHan/lingoflash)
+[![Version](https://img.shields.io/badge/version-1.6.0-38bdf8?style=flat-square)](https://github.com/MeTheHan/lingoflash)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-818cf8?style=flat-square)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![TypeScript](https://img.shields.io/badge/typescript-strict-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf?style=flat-square)](./LICENSE)
@@ -65,6 +65,7 @@ npm run build
 
 - **Full-Page In-Place Translation (`Alt+T`):** Translates visible text, `document.title`, form attributes (`placeholder`, `title`, `aria-label`, `alt`), and `<select>`/`<option>` dropdowns while protecting `<code>`, `<pre>`, `<kbd>`, `<svg>`, `contenteditable`, `[translate="no"]`, URLs, and numbers.
 - **Global & Per-Site Auto-Translate:** Enable auto-translate for all foreign sites or specific domains, with an exclusion list and automatic SPA route-change re-evaluation.
+- **Manual Text Translator (Popup):** Switch to the **Text** tab in the popup to type or paste any text with live translation, language swap (`⇄`), auto-flip detection, and 1-click copy—works even on New Tab and `chrome://` pages.
 - **Bidirectional Selection Translator:** Highlight any text to get a floating **Lingo: Translate this** button. If the selected text is already in your target language, LingoFlash automatically translates it to your secondary language (toggleable in Options).
 - **Privacy-First:** API keys are stored strictly in `chrome.storage.local`. Free engine requests omit browser cookies (`credentials: 'omit'`).
 

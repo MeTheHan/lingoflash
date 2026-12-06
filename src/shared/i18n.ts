@@ -23,10 +23,19 @@ const MESSAGES = {
     autoSiteSub: 'Current domain only',
     unsupportedPage: 'Page not supported',
     webPage: 'Web page',
-    footerMeta: 'v1.5 · Open Source',
+    footerMeta: 'v1.6 · Open Source',
     apiAndCache: 'API & Cache',
     settingsTitle: 'Settings',
     translationError: 'Translation error',
+
+    // Manual Translator Tab
+    tabPage: 'Page',
+    tabText: 'Text',
+    autoDetect: 'Auto-detect',
+    swapLangs: 'Swap languages',
+    manualPlaceholder: 'Type or paste text to translate…',
+    manualResultPlaceholder: 'Translation appears here instantly…',
+    clearText: 'Clear',
 
     // Options
     optionsHeaderTitle: 'LingoFlash Settings',
@@ -94,10 +103,19 @@ const MESSAGES = {
     autoSiteSub: 'Sadece mevcut alan adı',
     unsupportedPage: 'Bu sayfa desteklenmiyor',
     webPage: 'Web sayfası',
-    footerMeta: 'v1.5 · Açık Kaynak',
+    footerMeta: 'v1.6 · Açık Kaynak',
     apiAndCache: 'API & Önbellek',
     settingsTitle: 'Ayarlar',
     translationError: 'Çeviri hatası',
+
+    // Manual Translator Tab
+    tabPage: 'Sayfa',
+    tabText: 'Metin',
+    autoDetect: 'Otomatik',
+    swapLangs: 'Dilleri değiştir',
+    manualPlaceholder: 'Çevirmek istediğiniz metni yazın veya yapıştırın…',
+    manualResultPlaceholder: 'Çeviri burada anında görünecek…',
+    clearText: 'Temizle',
 
     // Options
     optionsHeaderTitle: 'LingoFlash Ayarları',
