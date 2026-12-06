@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "LingoFlash — Ultra-Fast Web Translator"
+  },
+  "extDesc": {
+    "message": "Translate any website into your browser language instantaneously with viewport-first parallel batching and zero-break DOM updates."
+  },
+  "actionTitle": {
+    "message": "LingoFlash — Translate Page"
+  },
+  "cmdToggle": {
+    "message": "Toggle full-page translation"
+  }
+}

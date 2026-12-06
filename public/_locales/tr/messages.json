@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "LingoFlash — Ultra Hızlı Web Çevirmeni"
+  },
+  "extDesc": {
+    "message": "Herhangi bir web sitesini sıfır bozulma ve yüksek hızla anında tarayıcı dilinize çevirin."
+  },
+  "actionTitle": {
+    "message": "LingoFlash — Sayfayı Çevir"
+  },
+  "cmdToggle": {
+    "message": "Tam sayfa çeviriyi aç / kapat"
+  }
+}

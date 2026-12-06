@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingoFlash</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="aura-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <div class="app" id="app-shell">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>LingoFlash</h1>
+            <p class="subtitle" id="domain-label">—</p>
+          </div>
+        </div>
+        <button id="options-btn" class="icon-btn glass-interactive" data-i18n-title="settingsTitle" title="Settings" aria-label="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="content">
+        <button id="toggle-btn" class="primary-btn glass-interactive">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span class="btn-inner">
+            <span class="btn-left">
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 8l6 6" />
+                <path d="M4 14l6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="M22 22l-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+              <span id="toggle-label" data-i18n="translatePage">Translate Page</span>
+            </span>
+            <kbd>Alt+T</kbd>
+          </span>
+        </button>
+
+        <div id="status-bar" class="status-bar hidden">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text" data-i18n="ready">Ready</span>
+        </div>
+
+        <div class="glass-panel glass-interactive">
+          <div class="field-group">
+            <label for="target-lang" data-i18n="targetLang">Target Language</label>
+            <div class="select-wrap">
+              <select id="target-lang"></select>
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-group">
+            <label for="engine-select" data-i18n="engine">Translation Engine</label>
+            <div class="select-wrap">
+              <select id="engine-select">
+                <option value="google" data-i18n="engineGoogle">Google Batch · Free &amp; Fastest</option>
+                <option value="microsoft" data-i18n="engineMicrosoft">Microsoft Edge · Free &amp; HTML-Aware</option>
+                <option value="chrome-ai" data-i18n="engineChromeAI">Chrome Built-in AI · On-Device</option>
+                <option value="deepl" data-i18n="engineDeepL">DeepL API · High Accuracy</option>
+                <option value="gemini" data-i18n="engineGemini">Gemini Flash · Context-Aware</option>
+                <option value="openai" data-i18n="engineOpenAI">OpenAI / Ollama · Custom Model</option>
+              </select>
+              <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel switches-panel glass-interactive">
+          <label class="switch-row">
+            <span class="switch-text">
+              <strong data-i18n="autoAllTitle">Auto-Translate</strong>
+              <small data-i18n="autoAllSub">All foreign websites</small>
+            </span>
+            <input type="checkbox" id="auto-all-toggle" />
+            <span class="slider"></span>
+          </label>
+
+          <div class="divider"></div>
+
+          <label class="switch-row" id="auto-site-row">
+            <span class="switch-text">
+              <strong data-i18n="autoSiteTitle">Always translate this site</strong>
+              <small data-i18n="autoSiteSub">Current domain only</small>
+            </span>
+            <input type="checkbox" id="auto-site-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span id="stats-meta" data-i18n="footerMeta">v1.5 · Open Source</span>
+        <a href="#" id="open-options-link">
+          <span data-i18n="apiAndCache">API &amp; Cache</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </footer>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

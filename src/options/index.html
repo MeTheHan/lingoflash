@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LingoFlash Settings</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="aura-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <div class="container">
+      <header class="header">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="optionsHeaderTitle">LingoFlash Settings</h1>
+          <p data-i18n="optionsHeaderSub">Ultra-fast, zero-break open-source web translator</p>
+        </div>
+      </header>
+
+      <form id="settings-form" class="sections">
+        <section class="card glass-interactive">
+          <h2 data-i18n="generalSettings">General Settings</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span data-i18n="defaultTargetLang">Default Target Language</span>
+              <select id="target-lang"></select>
+            </label>
+            <label class="field">
+              <span data-i18n="defaultEngine">Default Engine</span>
+              <select id="engine">
+                <option value="google" data-i18n="engineGoogle">Google Batch · Free &amp; Fastest</option>
+                <option value="microsoft" data-i18n="engineMicrosoft">Microsoft Edge · Free &amp; HTML-Aware</option>
+                <option value="chrome-ai" data-i18n="engineChromeAI">Chrome Built-in AI · On-Device</option>
+                <option value="deepl" data-i18n="engineDeepL">DeepL API · High Accuracy</option>
+                <option value="gemini" data-i18n="engineGemini">Gemini Flash · Context-Aware</option>
+                <option value="openai" data-i18n="engineOpenAI">OpenAI / Ollama · Custom Model</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="auto-translate-all" />
+            <span data-i18n="optAutoAll">Automatically translate all foreign websites (except excluded domains)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="enable-selection-translate" />
+            <span data-i18n-html="optSelection">Show <strong>"Lingo: Translate this"</strong> button when text is selected</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="prefer-chrome-ai" />
+            <span data-i18n="optChromeAI">Prefer Chrome Built-in AI (0ms on-device) automatically when available</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="translate-attributes" />
+            <span data-i18n-html="optAttributes">Translate form fields and tooltips (<code>placeholder</code>, <code>title</code>, <code>aria-label</code>, <code>alt</code>)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="show-status-pill" />
+            <span data-i18n="optStatusPill">Show minimal floating translation status pill in the bottom-right corner</span>
+          </label>
+        </section>
+
+        <section class="card glass-interactive">
+          <h2 data-i18n="apiKeysHeading">API Keys (Optional · Stored Locally Only)</h2>
+          <p class="hint" data-i18n="apiKeysHint">Default Google Batch and Chrome AI engines require no API key. Add your own key for extra precision.</p>
+
+          <div class="sub-block">
+            <h3>DeepL API</h3>
+            <div class="grid-2">
+              <label class="field">
+                <span data-i18n="deeplAuthKey">DeepL Auth Key</span>
+                <input type="password" id="deepl-key" placeholder="xxxxxxxx-xxxx-xxxx:fx" autocomplete="off" />
+              </label>
+              <label class="checkbox-row align-end">
+                <input type="checkbox" id="deepl-pro" />
+                <span data-i18n="deeplPro">Use DeepL Pro account</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <h3>Google Gemini</h3>
+            <div class="grid-2">
+              <label class="field">
+                <span data-i18n="geminiApiKey">Gemini API Key</span>
+                <input type="password" id="gemini-key" placeholder="AIza..." autocomplete="off" />
+              </label>
+              <label class="field">
+                <span data-i18n="modelLabel">Model</span>
+                <input type="text" id="gemini-model" placeholder="gemini-2.0-flash" />
+              </label>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <h3 data-i18n="openaiHeading">OpenAI / OpenRouter / Local Ollama</h3>
+            <div class="grid-3">
+              <label class="field">
+                <span data-i18n="baseUrl">Base URL</span>
+                <input type="url" id="openai-url" placeholder="https://api.openai.com/v1" />
+              </label>
+              <label class="field">
+                <span data-i18n="openaiKeyLabel">API Key (leave blank for Ollama)</span>
+                <input type="password" id="openai-key" placeholder="sk-..." autocomplete="off" />
+              </label>
+              <label class="field">
+                <span data-i18n="modelLabel">Model</span>
+                <input type="text" id="openai-model" placeholder="gpt-4o-mini" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card glass-interactive">
+          <h2 data-i18n="domainRules">Domain Rules</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span data-i18n="alwaysAutoDomains">Always Auto-Translate (one domain per line)</span>
+              <textarea id="auto-domains" rows="4" placeholder="github.com&#10;news.ycombinator.com"></textarea>
+            </label>
+            <label class="field">
+              <span data-i18n="neverTranslateDomains">Never Translate / Excluded Domains</span>
+              <textarea id="excluded-domains" rows="4" placeholder="localhost&#10;docs.internal.example"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="card cache-card glass-interactive">
+          <div>
+            <h2 data-i18n="cacheHeading">Translation Cache (L1 Memory + L2 IndexedDB)</h2>
+            <p class="hint" id="cache-stats" data-i18n="cacheLoading">Loading cache stats…</p>
+          </div>
+          <button type="button" id="clear-cache-btn" class="secondary-btn" data-i18n="clearCache">Clear Cache</button>
+        </section>
+
+        <div class="actions">
+          <span id="save-toast" class="toast"></span>
+          <button type="submit" class="primary-btn" data-i18n="saveSettings">Save Settings</button>
+        </div>
+      </form>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
