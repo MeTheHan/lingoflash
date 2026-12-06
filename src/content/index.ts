@@ -100,6 +100,7 @@ if (!(globalThis as Record<string, unknown>)[GLOBAL_FLAG]) {
   function applyRuntimeSettings(settings: ExtensionSettings): void {
     pill?.setEnabled(settings.showStatusPill);
     selectionTranslator.setEnabled(settings.enableSelectionTranslate);
+    domEngine.setRevealAnimationEnabled(settings.enableRevealAnimation);
   }
 
   async function handleStart(overrides?: { targetLang?: string; engine?: EngineId }): Promise<void> {

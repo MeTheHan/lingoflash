@@ -1,6 +1,6 @@
 {
   "name": "lingoflash",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Ultra-fast, near-zero-error open-source full-page web translator extension.",
   "type": "module",
   "license": "MIT",

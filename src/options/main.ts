@@ -9,6 +9,7 @@ const targetLangEl = document.getElementById('target-lang') as HTMLSelectElement
 const engineEl = document.getElementById('engine') as HTMLSelectElement;
 const autoTranslateAllEl = document.getElementById('auto-translate-all') as HTMLInputElement;
 const enableSelectionEl = document.getElementById('enable-selection-translate') as HTMLInputElement;
+const enableRevealAnimEl = document.getElementById('enable-reveal-animation') as HTMLInputElement;
 const preferChromeAiEl = document.getElementById('prefer-chrome-ai') as HTMLInputElement;
 const translateAttrsEl = document.getElementById('translate-attributes') as HTMLInputElement;
 const showPillEl = document.getElementById('show-status-pill') as HTMLInputElement;
@@ -63,6 +64,7 @@ async function load(): Promise<void> {
   engineEl.value = settings.engine;
   autoTranslateAllEl.checked = settings.autoTranslateAll;
   enableSelectionEl.checked = settings.enableSelectionTranslate;
+  enableRevealAnimEl.checked = settings.enableRevealAnimation;
   preferChromeAiEl.checked = settings.preferChromeAI;
   translateAttrsEl.checked = settings.translateAttributes;
   showPillEl.checked = settings.showStatusPill;
@@ -88,6 +90,7 @@ form.addEventListener('submit', async (e) => {
     engine: engineEl.value as EngineId,
     autoTranslateAll: autoTranslateAllEl.checked,
     enableSelectionTranslate: enableSelectionEl.checked,
+    enableRevealAnimation: enableRevealAnimEl.checked,
     preferChromeAI: preferChromeAiEl.checked,
     translateAttributes: translateAttrsEl.checked,
     showStatusPill: showPillEl.checked,

@@ -6,7 +6,7 @@
 
 Translate any website into your browser's language without waiting for sites to add localization—and without breaking React, Vue, Next.js, or Shadow DOM layouts.
 
-[![Version](https://img.shields.io/badge/version-1.6.0-38bdf8?style=flat-square)](https://github.com/MeTheHan/lingoflash)
+[![Version](https://img.shields.io/badge/version-1.6.1-38bdf8?style=flat-square)](https://github.com/MeTheHan/lingoflash)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-818cf8?style=flat-square)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![TypeScript](https://img.shields.io/badge/typescript-strict-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf?style=flat-square)](./LICENSE)

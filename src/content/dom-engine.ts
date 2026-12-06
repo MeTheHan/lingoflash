@@ -51,6 +51,7 @@ export class DomTranslationEngine {
   private originalDocumentTitle: string | null = null;
 
   private observedBlocks = new WeakSet<Element>();
+  private revealedElements = new WeakSet<Element>();
   private intersectionObserver: IntersectionObserver | null = null;
   private mutationObserver: MutationObserver | null = null;
   private shadowRoots = new WeakSet<ShadowRoot>();
@@ -84,6 +85,12 @@ export class DomTranslationEngine {
   private sourceLang = 'auto';
   private engineOverride?: EngineId;
   private translateAttributes = true;
+  private revealAnimationEnabled = true;
+
+  setRevealAnimationEnabled(enabled: boolean): void {
+    this.revealAnimationEnabled = enabled;
+    if (!enabled) removeRevealStyles();
+  }
 
   constructor(
     private readonly translateBatch: BatchTranslatorFn,
@@ -149,9 +156,15 @@ export class DomTranslationEngine {
     this.sourceLang = settings.sourceLang || 'auto';
     this.engineOverride = overrides?.engine ?? settings.engine;
     this.translateAttributes = settings.translateAttributes;
+    this.revealAnimationEnabled = settings.enableRevealAnimation;
     this.batchCounter = 0;
+    this.revealedElements = new WeakSet();
 
-    ensureRevealStyles(document);
+    if (this.revealAnimationEnabled) {
+      ensureRevealStyles(document);
+    } else {
+      removeRevealStyles();
+    }
 
     const nextPrefix = `${this.engineOverride ?? 'auto'}:${this.sourceLang}:${this.targetLang}`;
     if (nextPrefix !== this.l0CacheKeyPrefix) {
@@ -223,6 +236,7 @@ export class DomTranslationEngine {
       this.normalPriorityQueue = [];
       this.attrQueue = [];
       this.observedBlocks = new WeakSet();
+      this.revealedElements = new WeakSet();
       this.inFlightTextNodes = new WeakSet();
       this.shadowRoots = new WeakSet();
 
@@ -378,7 +392,7 @@ export class DomTranslationEngine {
 
         if (el.shadowRoot && !this.shadowRoots.has(el.shadowRoot)) {
           this.shadowRoots.add(el.shadowRoot);
-          ensureRevealStyles(el.shadowRoot);
+          if (this.revealAnimationEnabled) ensureRevealStyles(el.shadowRoot);
           this.attachMutationObserver(el.shadowRoot);
           this.scanRoot(el.shadowRoot);
         }
@@ -631,7 +645,7 @@ export class DomTranslationEngine {
     if (currentRun !== this.runId) return;
 
     const failedTaggedUnits: TranslationUnit[] = [];
-    const revealedContainers = new Set<Element>();
+    let batchRevealIndex = 0;
 
     this.isMutating = true;
     try {
@@ -649,9 +663,10 @@ export class DomTranslationEngine {
             this.inFlightTextNodes.delete(slot.node);
             this.trackTranslatedText(slot.node);
           }
-          if (!revealedContainers.has(unit.container)) {
-            revealedContainers.add(unit.container);
-            triggerAuraReveal(unit.container, Math.min(revealedContainers.size * 16, 110));
+          if (this.revealAnimationEnabled && !this.revealedElements.has(unit.container)) {
+            this.revealedElements.add(unit.container);
+            batchRevealIndex++;
+            triggerAuraReveal(unit.container, Math.min(batchRevealIndex * 14, 96));
           }
         } else {
           failedTaggedUnits.push(unit);

@@ -6,6 +6,7 @@ export interface ExtensionSettings {
   engine: EngineId;
   autoTranslateAll: boolean;
   enableSelectionTranslate: boolean;
+  enableRevealAnimation: boolean;
   preferChromeAI: boolean;
   translateAttributes: boolean;
   showStatusPill: boolean;
@@ -27,6 +28,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   engine: 'google',
   autoTranslateAll: false,
   enableSelectionTranslate: true,
+  enableRevealAnimation: true,
   preferChromeAI: true,
   translateAttributes: true,
   showStatusPill: true,

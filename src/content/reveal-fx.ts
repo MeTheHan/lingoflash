@@ -70,10 +70,30 @@ export function removeRevealStyles(): void {
   document.getElementById(STYLE_ID)?.remove();
 }
 
+const SKIP_REVEAL_TAGS = new Set([
+  'OPTION',
+  'SELECT',
+  'BODY',
+  'HTML',
+  'MAIN',
+  'SECTION',
+  'ARTICLE',
+  'HEADER',
+  'FOOTER',
+  'NAV',
+  'ASIDE',
+  'UL',
+  'OL',
+  'TABLE',
+  'TBODY',
+  'THEAD',
+]);
+
 export function triggerAuraReveal(el: Element, delayMs = 0): void {
   if (isReducedMotion()) return;
-  const tag = el.tagName;
-  if (tag === 'OPTION' || tag === 'SELECT' || tag === 'BODY' || tag === 'HTML') return;
+  if (SKIP_REVEAL_TAGS.has(el.tagName)) return;
+  // Never re-trigger if this element or an ancestor is already animating
+  if (el.getAttribute('data-lf-fx') === '1' || el.closest('[data-lf-fx="1"]')) return;
 
   // Only animate elements currently visible in the viewport (saves GPU & avoids offscreen churn)
   const rect = el.getBoundingClientRect();
