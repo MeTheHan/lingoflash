@@ -1,0 +1,114 @@
+<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LingoFlash — Ultra-Fast Zero-Break Web Translator">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07090f"/>
+      <stop offset="50%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#07090f"/>
+    </linearGradient>
+
+    <radialGradient id="orbIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbSky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbMint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+
+    <linearGradient id="badgeFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <linearGradient id="borderTop" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="65%" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <clipPath id="cardClip">
+      <rect x="8" y="8" width="1184" height="264" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base Obsidian Glass Card -->
+  <g clip-path="url(#cardClip)">
+    <rect x="8" y="8" width="1184" height="264" rx="22" fill="url(#bg)"/>
+
+    <!-- Subtle Ambient Drifting Aura Orbs -->
+    <circle cx="290" cy="60" r="230" fill="url(#orbIris)">
+      <animate attributeName="cx" values="290;340;290" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="60;95;60" dur="11s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="910" cy="210" r="240" fill="url(#orbSky)">
+      <animate attributeName="cx" values="910;855;910" dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="210;170;210" dur="13s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="620" cy="260" r="190" fill="url(#orbMint)">
+      <animate attributeName="cx" values="620;670;620" dur="15s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Faint Architectural Grid -->
+    <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+      <line x1="200" y1="8" x2="200" y2="272"/>
+      <line x1="400" y1="8" x2="400" y2="272"/>
+      <line x1="600" y1="8" x2="600" y2="272"/>
+      <line x1="800" y1="8" x2="800" y2="272"/>
+      <line x1="1000" y1="8" x2="1000" y2="272"/>
+      <line x1="8" y1="96" x2="1192" y2="96"/>
+      <line x1="8" y1="184" x2="1192" y2="184"/>
+    </g>
+
+    <!-- Frosted Glass Logo Tile -->
+    <g transform="translate(566, 44)">
+      <rect width="68" height="68" rx="18" fill="url(#badgeFill)" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/>
+      <path d="M36.5 14L20.5 36.2H33.5L31.5 54L47.5 31.8H34.5L36.5 14Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Wordmark -->
+    <text x="600" y="164" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="52" font-weight="750" letter-spacing="-1.6" fill="url(#titleGrad)">
+      LingoFlash
+    </text>
+
+    <!-- Tagline -->
+    <text x="600" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="450" fill="#cbd5e1" fill-opacity="0.82" letter-spacing="0.2">
+      Instant, zero-break full-page web translation for Chromium browsers
+    </text>
+
+    <!-- Feature Micro-Pills -->
+    <g transform="translate(335, 224)" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="124" height="26" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+      <circle cx="15" cy="13" r="3.5" fill="#38bdf8"/>
+      <text x="26" y="17" fill="#e2e8f0">Sub-150ms Hero</text>
+
+      <rect x="136" y="0" width="128" height="26" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+      <circle cx="151" cy="13" r="3.5" fill="#2dd4bf"/>
+      <text x="162" y="17" fill="#e2e8f0">Zero-Break DOM</text>
+
+      <rect x="276" y="0" width="118" height="26" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+      <circle cx="291" cy="13" r="3.5" fill="#818cf8"/>
+      <text x="302" y="17" fill="#e2e8f0">Dual Free + AI</text>
+
+      <rect x="406" y="0" width="124" height="26" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+      <circle cx="421" cy="13" r="3.5" fill="#38bdf8"/>
+      <text x="432" y="17" fill="#e2e8f0">Aura Glass UI</text>
+    </g>
+  </g>
+
+  <!-- Outer Hairline Glass Border -->
+  <rect x="8" y="8" width="1184" height="264" rx="22" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+  <path d="M30 8.5 H1170" stroke="url(#borderTop)" stroke-width="1.2"/>
+</svg>
