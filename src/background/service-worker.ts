@@ -1,6 +1,7 @@
 import { EngineManager } from '../engines/manager';
 import { t } from '../shared/i18n';
 import type { ExtensionMessage } from '../shared/messages';
+import { sendTabMessageWithInject } from '../shared/messaging';
 import { getSettings } from '../shared/storage';
 import type { ExtensionSettings, TranslateBatchRequest, TranslateBatchResponse } from '../shared/types';
 
@@ -61,11 +62,7 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 async function toggleTabTranslation(tabId: number): Promise<void> {
-  try {
-    await chrome.tabs.sendMessage(tabId, { type: 'TOGGLE_PAGE_TRANSLATION' } satisfies ExtensionMessage);
-  } catch {
-    // Tab may be a restricted chrome:// or extension page
-  }
+  await sendTabMessageWithInject(tabId, { type: 'TOGGLE_PAGE_TRANSLATION' });
 }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {

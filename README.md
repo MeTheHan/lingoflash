@@ -5,7 +5,7 @@
 <br />
 
 <a href="https://github.com/MeTheHan/lingoflash/releases/latest">
-  <img src="https://img.shields.io/badge/Download_Latest_Extension-v1.6.1-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Latest Extension" />
+  <img src="https://img.shields.io/badge/Download_Latest_Extension-v1.6.2-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Latest Extension" />
 </a>
 
 <br /><br />
@@ -172,7 +172,7 @@ LingoFlash uses Chromium's offline CLD3 neural language detector (`chrome.i18n.d
 
 ### Option A: Install Prebuilt ZIP (Fastest)
 
-1. Download the latest `lingoflash-v1.6.1.zip` from [**Releases**](https://github.com/MeTheHan/lingoflash/releases/latest) and extract it.
+1. Download the latest `lingoflash-v1.6.2.zip` from [**Releases**](https://github.com/MeTheHan/lingoflash/releases/latest) and extract it.
 2. Open `chrome://extensions` in Chrome, Edge, Brave, or Arc.
 3. Enable **Developer mode** (top right), click **Load unpacked**, and select the extracted folder.
 4. Visit any webpage and press **`Alt+T`**—or click the toolbar icon to use the **Text** translator.

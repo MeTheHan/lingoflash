@@ -27,6 +27,7 @@ const MESSAGES = {
     apiAndCache: 'API & Cache',
     settingsTitle: 'Settings',
     translationError: 'Translation error',
+    contextInvalidated: 'Extension updated — please refresh this tab.',
 
     // Manual Translator Tab
     tabPage: 'Page',
@@ -108,6 +109,7 @@ const MESSAGES = {
     apiAndCache: 'API & Önbellek',
     settingsTitle: 'Ayarlar',
     translationError: 'Çeviri hatası',
+    contextInvalidated: 'Eklenti güncellendi — lütfen bu sayfayı yenileyin.',
 
     // Manual Translator Tab
     tabPage: 'Sayfa',

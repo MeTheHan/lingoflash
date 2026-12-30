@@ -2,7 +2,8 @@ import type { ExtensionSettings } from '../shared/types';
 import { getSettings } from '../shared/storage';
 import { normalizeLangCode } from '../shared/languages';
 import { t } from '../shared/i18n';
-import type { DetectLanguageResponse, ExtensionMessage } from '../shared/messages';
+import type { DetectLanguageResponse } from '../shared/messages';
+import { sendRuntimeMessageWithRetry } from '../shared/messaging';
 import { isTranslatableText } from './filter';
 import type { BatchTranslatorFn } from './dom-engine';
 
@@ -319,10 +320,10 @@ export class SelectionTranslator {
 
       // Smart bidirectional detection: if selected text is already in targetLang, flip to secondary language (e.g. TR <-> EN)
       try {
-        const det = (await chrome.runtime.sendMessage({
+        const det = await sendRuntimeMessageWithRetry<DetectLanguageResponse | undefined>({
           type: 'DETECT_LANGUAGE',
           payload: { text: this.selectedText },
-        } satisfies ExtensionMessage)) as DetectLanguageResponse | undefined;
+        }, 1);
         if (det?.lang) {
           detectedSource = normalizeLangCode(det.lang);
           const normTarget = normalizeLangCode(settings.targetLang);

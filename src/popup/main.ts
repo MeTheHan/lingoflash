@@ -1,6 +1,7 @@
 import { LANGUAGES, normalizeLangCode } from '../shared/languages';
 import { applyI18nToDocument, t } from '../shared/i18n';
 import type { DetectLanguageResponse, ExtensionMessage } from '../shared/messages';
+import { sendRuntimeMessageWithRetry, sendTabMessageWithInject } from '../shared/messaging';
 import { getSettings, isDomainInList, saveSettings, toggleAutoTranslateDomain } from '../shared/storage';
 import type { EngineId, PageStats, TranslateBatchResponse } from '../shared/types';
 
@@ -125,11 +126,7 @@ function renderStats(stats: PageStats): void {
 
 async function sendToActiveTab(message: ExtensionMessage): Promise<PageStats | null> {
   if (activeTabId === null) return null;
-  try {
-    return (await chrome.tabs.sendMessage(activeTabId, message)) as PageStats;
-  } catch {
-    return null;
-  }
+  return sendTabMessageWithInject<PageStats>(activeTabId, message);
 }
 
 async function init(): Promise<void> {
@@ -268,10 +265,10 @@ async function runManualTranslate(): Promise<void> {
     // Auto-flip if source is auto and text is already in target language
     if (srcLang === 'auto') {
       try {
-        const det = (await chrome.runtime.sendMessage({
+        const det = await sendRuntimeMessageWithRetry<DetectLanguageResponse | undefined>({
           type: 'DETECT_LANGUAGE',
           payload: { text },
-        } satisfies ExtensionMessage)) as DetectLanguageResponse | undefined;
+        }, 1);
         if (det?.lang) {
           const detBase = normalizeLangCode(det.lang);
           const tgtBase = normalizeLangCode(tgtLang);
@@ -285,7 +282,7 @@ async function runManualTranslate(): Promise<void> {
       }
     }
 
-    const res = (await chrome.runtime.sendMessage({
+    const res = await sendRuntimeMessageWithRetry<TranslateBatchResponse | undefined>({
       type: 'TRANSLATE_BATCH',
       payload: {
         texts: [text],
@@ -293,7 +290,7 @@ async function runManualTranslate(): Promise<void> {
         targetLang: tgtLang,
         engine: engineSelect.value as EngineId,
       },
-    } satisfies ExtensionMessage)) as TranslateBatchResponse | undefined;
+    });
 
     if (reqId !== manualReqSeq) return;
     if (!res || res.error) {

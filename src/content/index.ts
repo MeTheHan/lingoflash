@@ -1,5 +1,6 @@
 import type { EngineId, ExtensionSettings, TranslateBatchResponse } from '../shared/types';
 import type { DetectLanguageResponse, ExtensionMessage } from '../shared/messages';
+import { sendRuntimeMessageWithRetry } from '../shared/messaging';
 import { getSettings, isDomainInList } from '../shared/storage';
 import { normalizeLangCode } from '../shared/languages';
 import { DomTranslationEngine } from './dom-engine';
@@ -68,10 +69,10 @@ if (!(globalThis as Record<string, unknown>)[GLOBAL_FLAG]) {
       }
     }
 
-    const response = (await chrome.runtime.sendMessage({
+    const response = await sendRuntimeMessageWithRetry<TranslateBatchResponse | undefined>({
       type: 'TRANSLATE_BATCH',
       payload: { texts, sourceLang, targetLang, engine },
-    } satisfies ExtensionMessage)) as TranslateBatchResponse | undefined;
+    });
 
     if (!response) {
       throw new Error('Background worker did not respond.');
@@ -186,10 +187,10 @@ if (!(globalThis as Record<string, unknown>)[GLOBAL_FLAG]) {
       const sample = extractPageSampleText();
       if (sample.length >= 25) {
         try {
-          const det = (await chrome.runtime.sendMessage({
+          const det = await sendRuntimeMessageWithRetry<DetectLanguageResponse | undefined>({
             type: 'DETECT_LANGUAGE',
             payload: { text: sample },
-          } satisfies ExtensionMessage)) as DetectLanguageResponse | undefined;
+          }, 1);
           if (det?.isReliable && det.lang) {
             if (normalizeLangCode(det.lang) === targetBase) {
               return;
