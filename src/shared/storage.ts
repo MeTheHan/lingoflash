@@ -4,23 +4,27 @@ import { detectDefaultTargetLang } from './languages';
 const STORAGE_KEY = 'lingoflash_settings_v1';
 
 export async function getSettings(): Promise<ExtensionSettings> {
-  if (typeof chrome === 'undefined' || !chrome.storage?.local) {
+  if (typeof chrome === 'undefined' || !chrome.storage?.local || !chrome.runtime?.id) {
     return { ...DEFAULT_SETTINGS, targetLang: detectDefaultTargetLang() };
   }
-  const result = await chrome.storage.local.get(STORAGE_KEY);
-  const stored = result[STORAGE_KEY] as Partial<ExtensionSettings> | undefined;
-  if (!stored) {
+  try {
+    const result = await chrome.storage.local.get(STORAGE_KEY);
+    const stored = result[STORAGE_KEY] as Partial<ExtensionSettings> | undefined;
+    if (!stored) {
+      return {
+        ...DEFAULT_SETTINGS,
+        targetLang: detectDefaultTargetLang(),
+      };
+    }
     return {
       ...DEFAULT_SETTINGS,
-      targetLang: detectDefaultTargetLang(),
+      ...stored,
+      autoTranslateDomains: Array.isArray(stored.autoTranslateDomains) ? stored.autoTranslateDomains : [],
+      excludedDomains: Array.isArray(stored.excludedDomains) ? stored.excludedDomains : [],
     };
+  } catch {
+    return { ...DEFAULT_SETTINGS, targetLang: detectDefaultTargetLang() };
   }
-  return {
-    ...DEFAULT_SETTINGS,
-    ...stored,
-    autoTranslateDomains: Array.isArray(stored.autoTranslateDomains) ? stored.autoTranslateDomains : [],
-    excludedDomains: Array.isArray(stored.excludedDomains) ? stored.excludedDomains : [],
-  };
 }
 
 export async function saveSettings(patch: Partial<ExtensionSettings>): Promise<ExtensionSettings> {

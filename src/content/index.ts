@@ -7,10 +7,30 @@ import { DomTranslationEngine } from './dom-engine';
 import { StatusPill } from './status-pill';
 import { SelectionTranslator } from './selection-popup';
 
-// Guard against duplicate injection
-const GLOBAL_FLAG = '__LINGOFLASH_INITIALIZED__';
-if (!(globalThis as Record<string, unknown>)[GLOBAL_FLAG]) {
-  (globalThis as Record<string, unknown>)[GLOBAL_FLAG] = true;
+// Guard against duplicate injection while allowing seamless hot-replacement after extension reload
+const INSTANCE_KEY = '__LINGOFLASH_INSTANCE__';
+interface LingoFlashInstance {
+  isAlive: () => boolean;
+  cleanup: () => void;
+}
+
+const prevInstance = (globalThis as Record<string, unknown>)[INSTANCE_KEY] as LingoFlashInstance | undefined;
+if (!prevInstance || !prevInstance.isAlive()) {
+  try {
+    prevInstance?.cleanup();
+  } catch {
+    // Ignore cleanup errors from invalidated context
+  }
+
+  let disposed = false;
+  const isContextAlive = (): boolean => {
+    if (disposed) return false;
+    try {
+      return Boolean(typeof chrome !== 'undefined' && chrome.runtime?.id);
+    } catch {
+      return false;
+    }
+  };
 
   const isTopFrame = window === window.top;
 
@@ -118,8 +138,8 @@ if (!(globalThis as Record<string, unknown>)[GLOBAL_FLAG]) {
     }
   }
 
-  chrome.runtime.onMessage.addListener((message: ExtensionMessage, _sender, sendResponse) => {
-    if (!message || typeof message !== 'object') return false;
+  const onMessage = (message: ExtensionMessage, _sender: chrome.runtime.MessageSender, sendResponse: (res?: unknown) => void) => {
+    if (!isContextAlive() || !message || typeof message !== 'object') return false;
 
     switch (message.type) {
       case 'TOGGLE_PAGE_TRANSLATION':
@@ -147,16 +167,43 @@ if (!(globalThis as Record<string, unknown>)[GLOBAL_FLAG]) {
       default:
         return false;
     }
-  });
+  };
+
+  chrome.runtime.onMessage.addListener(onMessage);
 
   // React immediately when user toggles settings in Options or Popup from another tab
+  const onStorageChanged = (changes: Record<string, chrome.storage.StorageChange>, area: string) => {
+    if (!isContextAlive()) return;
+    if (area === 'local' && changes.lingoflash_settings_v1?.newValue) {
+      applyRuntimeSettings(changes.lingoflash_settings_v1.newValue as ExtensionSettings);
+    }
+  };
+
   if (typeof chrome !== 'undefined' && chrome.storage?.onChanged) {
-    chrome.storage.onChanged.addListener((changes, area) => {
-      if (area === 'local' && changes.lingoflash_settings_v1?.newValue) {
-        applyRuntimeSettings(changes.lingoflash_settings_v1.newValue as ExtensionSettings);
-      }
-    });
+    chrome.storage.onChanged.addListener(onStorageChanged);
   }
+
+  (globalThis as Record<string, unknown>)[INSTANCE_KEY] = {
+    isAlive: isContextAlive,
+    cleanup: () => {
+      disposed = true;
+      selectionTranslator.setEnabled(false);
+      domEngine.restoreOriginal();
+      pill?.destroy();
+      try {
+        streamPort?.disconnect();
+      } catch {
+        // Ignore
+      }
+      streamPort = null;
+      try {
+        chrome.runtime.onMessage.removeListener(onMessage);
+        chrome.storage?.onChanged?.removeListener(onStorageChanged);
+      } catch {
+        // Context already invalidated
+      }
+    },
+  } satisfies LingoFlashInstance;
 
   function extractPageSampleText(): string {
     const parts: string[] = [];

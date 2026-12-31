@@ -568,9 +568,16 @@ export class DomTranslationEngine {
       }
     } catch (err) {
       if (currentRun === this.runId) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (msg.includes('Extension context invalidated')) {
+          // Stop observers silently if extension was reloaded on an open tab
+          this.intersectionObserver?.disconnect();
+          this.mutationObserver?.disconnect();
+          return;
+        }
         this.emitStats({
           state: 'error',
-          errorMessage: err instanceof Error ? err.message : String(err),
+          errorMessage: msg,
         });
       }
     } finally {

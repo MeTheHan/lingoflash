@@ -79,6 +79,12 @@ export class SelectionTranslator {
   private checkSelection(): void {
     if (!this.enabled) return;
 
+    // Self-detach cleanly if the extension was reloaded/updated in the background
+    if (typeof chrome === 'undefined' || !chrome.runtime?.id) {
+      this.setEnabled(false);
+      return;
+    }
+
     const active = document.activeElement;
     if (
       active &&
@@ -363,8 +369,11 @@ export class SelectionTranslator {
       });
     } catch (err) {
       if (!this.isOpen || !bodyEl) return;
+      const msg = err instanceof Error ? err.message : '';
       bodyEl.classList.add('error');
-      bodyEl.textContent = err instanceof Error ? err.message : t('selectionError');
+      bodyEl.textContent = msg.includes('Extension context invalidated')
+        ? t('contextInvalidated')
+        : msg || t('selectionError');
     }
   }
 
