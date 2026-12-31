@@ -13,8 +13,14 @@ interface CacheRecord {
   ts: number;
 }
 
-export function buildCacheKey(engine: string, sourceLang: string, targetLang: string, text: string): string {
-  return `${engine}:${sourceLang}:${targetLang}:${fastHash(text)}`;
+export function buildCacheKey(
+  engine: string,
+  sourceLang: string,
+  targetLang: string,
+  text: string,
+  glossarySig = '0',
+): string {
+  return `${engine}:${sourceLang}:${targetLang}:${glossarySig}:${fastHash(text)}`;
 }
 
 export class TranslationCache {

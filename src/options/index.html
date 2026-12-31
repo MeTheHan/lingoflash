@@ -60,6 +60,10 @@
             <span data-i18n="optRevealAnim">Play smooth left-to-right Aura reveal animation on translated text</span>
           </label>
           <label class="checkbox-row">
+            <input type="checkbox" id="turbo-hedged-race" />
+            <span data-i18n="optTurboRace">Turbo Hedge Mode: race backup free engine if primary stalls &gt;850ms</span>
+          </label>
+          <label class="checkbox-row">
             <input type="checkbox" id="prefer-chrome-ai" />
             <span data-i18n="optChromeAI">Prefer Chrome Built-in AI (0ms on-device) automatically when available</span>
           </label>
@@ -71,6 +75,49 @@
             <input type="checkbox" id="show-status-pill" />
             <span data-i18n="optStatusPill">Show minimal floating translation status pill in the bottom-right corner</span>
           </label>
+        </section>
+
+        <section class="card glass-interactive" id="glossary-section">
+          <div class="section-head">
+            <div>
+              <h2 data-i18n="glossaryHeading">Smart Glossary &amp; Term Protection</h2>
+              <p class="hint" data-i18n="glossaryHint">Protect brand/technical terms from mistranslation or enforce exact custom mappings across all 6 engines.</p>
+            </div>
+            <span id="glossary-count-badge" class="pill-badge">0 terms</span>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="glossary-enabled" />
+            <span data-i18n="optGlossaryEnabled">Enable Smart Glossary &amp; built-in domain packs</span>
+          </label>
+
+          <div class="sub-block">
+            <h3 data-i18n="glossaryPacksLabel">Built-in Domain Packs (1-Click)</h3>
+            <div id="glossary-packs-grid" class="packs-grid"></div>
+          </div>
+
+          <div class="sub-block">
+            <div class="field-toolbar">
+              <span class="field-label" data-i18n="glossaryCustomLabel">Custom Rules (one per line: Term · !ExactCase · Source =&gt; Target)</span>
+              <div class="toolbar-btns">
+                <input type="file" id="glossary-file-input" accept=".csv,.tsv,.json,.txt" hidden />
+                <button type="button" id="glossary-import-btn" class="mini-action-btn" data-i18n="glossaryImport">Import CSV / JSON</button>
+                <button type="button" id="glossary-export-csv-btn" class="mini-action-btn" data-i18n="glossaryExportCsv">Export CSV</button>
+                <button type="button" id="glossary-export-json-btn" class="mini-action-btn" data-i18n="glossaryExportJson">Export JSON</button>
+              </div>
+            </div>
+            <label class="field">
+              <textarea id="glossary-custom-input" rows="5" spellcheck="false" placeholder="Pull Request&#10;!Next&#10;Dashboard =&gt; Kontrol Paneli&#10;Prompt =&gt; İstem"></textarea>
+            </label>
+          </div>
+
+          <div class="sub-block">
+            <label class="field">
+              <span data-i18n="glossaryTestLabel">Live Glossary Tester</span>
+              <input type="text" id="glossary-test-input" placeholder="Type a sentence to preview protected/mapped terms…" />
+            </label>
+            <div id="glossary-test-preview" class="glossary-preview"></div>
+          </div>
         </section>
 
         <section class="card glass-interactive">

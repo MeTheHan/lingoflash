@@ -9,7 +9,8 @@ export type ExtensionMessage =
   | { type: 'SETTINGS_UPDATED'; payload: ExtensionSettings }
   | { type: 'CLEAR_CACHE' }
   | { type: 'GET_CACHE_STATS' }
-  | { type: 'DETECT_LANGUAGE'; payload: { text: string } };
+  | { type: 'DETECT_LANGUAGE'; payload: { text: string } }
+  | { type: 'WARMUP_CONNECTION' };
 
 export interface DetectLanguageResponse {
   lang: string | null;

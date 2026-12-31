@@ -131,6 +131,8 @@ async function sendToActiveTab(message: ExtensionMessage): Promise<PageStats | n
 
 async function init(): Promise<void> {
   applyI18nToDocument();
+  // Silently pre-warm Service Worker + TLS/HTTP2 socket while user aims for "Translate Page"
+  void sendRuntimeMessageWithRetry({ type: 'WARMUP_CONNECTION' }, 0).catch(() => {});
   manualInput.placeholder = t('manualPlaceholder');
   const settings = await getSettings();
   populateLanguages(settings.targetLang);

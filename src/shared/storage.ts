@@ -21,6 +21,10 @@ export async function getSettings(): Promise<ExtensionSettings> {
       ...stored,
       autoTranslateDomains: Array.isArray(stored.autoTranslateDomains) ? stored.autoTranslateDomains : [],
       excludedDomains: Array.isArray(stored.excludedDomains) ? stored.excludedDomains : [],
+      enabledGlossaryPacks: Array.isArray(stored.enabledGlossaryPacks)
+        ? stored.enabledGlossaryPacks
+        : DEFAULT_SETTINGS.enabledGlossaryPacks,
+      customGlossary: Array.isArray(stored.customGlossary) ? stored.customGlossary : [],
     };
   } catch {
     return { ...DEFAULT_SETTINGS, targetLang: detectDefaultTargetLang() };

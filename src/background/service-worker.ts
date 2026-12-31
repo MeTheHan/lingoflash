@@ -131,5 +131,11 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, _sender, sendRe
     return true;
   }
 
+  if (message.type === 'WARMUP_CONNECTION') {
+    manager.warmupConnections();
+    sendResponse({ ok: true });
+    return false;
+  }
+
   return false;
 });

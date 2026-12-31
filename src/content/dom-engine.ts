@@ -92,6 +92,10 @@ export class DomTranslationEngine {
     if (!enabled) removeRevealStyles();
   }
 
+  clearL0Cache(): void {
+    this.l0Cache.clear();
+  }
+
   constructor(
     private readonly translateBatch: BatchTranslatorFn,
     private readonly onStatsChange?: (stats: PageStats) => void,
@@ -166,7 +170,7 @@ export class DomTranslationEngine {
       removeRevealStyles();
     }
 
-    const nextPrefix = `${this.engineOverride ?? 'auto'}:${this.sourceLang}:${this.targetLang}`;
+    const nextPrefix = `${this.engineOverride ?? 'auto'}:${this.sourceLang}:${this.targetLang}:${settings.glossaryEnabled ? settings.enabledGlossaryPacks.join(',') + ':' + settings.customGlossary.length : 'off'}`;
     if (nextPrefix !== this.l0CacheKeyPrefix) {
       this.l0Cache.clear();
       this.l0CacheKeyPrefix = nextPrefix;
@@ -416,8 +420,42 @@ export class DomTranslationEngine {
 
     walk(root);
 
+    // Single batched geometry read pass + top-to-bottom visual sort so hero headlines paint in Batch #1
+    const viewH = window.innerHeight || 900;
+    const visibleBlocks: Array<{ el: Element; top: number; left: number }> = [];
+    const deferredBlocks: Element[] = [];
+
     for (const block of blocksToRegister) {
-      this.registerBlockCandidate(block);
+      const rect = block.getBoundingClientRect();
+      const isVisibleNow =
+        (rect.width > 0 || rect.height > 0) &&
+        rect.bottom >= -120 &&
+        rect.top <= viewH + 550;
+
+      if (isVisibleNow) {
+        visibleBlocks.push({ el: block, top: rect.top, left: rect.left });
+      } else {
+        deferredBlocks.push(block);
+      }
+    }
+
+    // Sort visible blocks top-to-bottom (prioritizing on-screen >= 0 first, then preload band)
+    if (visibleBlocks.length > 1) {
+      visibleBlocks.sort((a, b) => {
+        const aAbove = a.top < 0 ? 1 : 0;
+        const bAbove = b.top < 0 ? 1 : 0;
+        if (aAbove !== bAbove) return aAbove - bAbove;
+        if (Math.abs(a.top - b.top) > 8) return a.top - b.top;
+        return a.left - b.left;
+      });
+    }
+
+    for (const item of visibleBlocks) {
+      this.enqueueBlockElement(item.el, true);
+    }
+
+    for (const block of deferredBlocks) {
+      this.registerDeferredBlock(block);
     }
 
     if (this.attrQueue.length > 0) {
@@ -445,29 +483,35 @@ export class DomTranslationEngine {
     }
   }
 
-  private registerBlockCandidate(blockEl: Element): void {
-    const rect = blockEl.getBoundingClientRect();
-    const viewH = window.innerHeight || 900;
-    const isVisibleNow =
-      (rect.width > 0 || rect.height > 0) &&
-      rect.bottom >= -200 &&
-      rect.top <= viewH + 550;
-
-    // Elements like <option> or display:contents have 0x0 rects and never trigger IntersectionObserver;
-    // enqueue them directly in normal priority so dropdowns & flex wrappers are never missed.
+  private registerDeferredBlock(blockEl: Element): void {
     const isZeroBoxNonObservable =
       blockEl.tagName === 'OPTION' ||
-      (rect.width === 0 && rect.height === 0 && getComputedStyle(blockEl).display === 'contents');
+      (blockEl.getBoundingClientRect().width === 0 &&
+        blockEl.getBoundingClientRect().height === 0 &&
+        getComputedStyle(blockEl).display === 'contents');
 
-    if (isVisibleNow) {
-      this.enqueueBlockElement(blockEl, true);
-    } else if (isZeroBoxNonObservable) {
+    if (isZeroBoxNonObservable) {
       this.enqueueBlockElement(blockEl, false);
     } else if (this.intersectionObserver && !this.observedBlocks.has(blockEl)) {
       this.observedBlocks.add(blockEl);
       this.intersectionObserver.observe(blockEl);
     } else if (!this.intersectionObserver) {
       this.enqueueBlockElement(blockEl, false);
+    }
+  }
+
+  private registerBlockCandidate(blockEl: Element): void {
+    const rect = blockEl.getBoundingClientRect();
+    const viewH = window.innerHeight || 900;
+    const isVisibleNow =
+      (rect.width > 0 || rect.height > 0) &&
+      rect.bottom >= -120 &&
+      rect.top <= viewH + 550;
+
+    if (isVisibleNow) {
+      this.enqueueBlockElement(blockEl, true);
+    } else {
+      this.registerDeferredBlock(blockEl);
     }
   }
 

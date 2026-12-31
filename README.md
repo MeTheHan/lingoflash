@@ -5,7 +5,7 @@
 <br />
 
 <a href="https://github.com/MeTheHan/lingoflash/releases/latest">
-  <img src="https://img.shields.io/badge/Download_Latest_Extension-v1.6.3-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Latest Extension" />
+  <img src="https://img.shields.io/badge/Download_Latest_Extension-v1.7.0-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Latest Extension" />
 </a>
 
 <br /><br />
@@ -70,7 +70,7 @@ Reading the web in your own language shouldn't depend on whether a website chose
   <tr>
     <td width="50%" valign="top">
       <h3>⚡ Sub-Second Parallel Pipeline</h3>
-      Streams batches over a persistent MV3 <code>chrome.runtime.Port</code> with adaptive progressive sizing (<b>6</b> hero → <b>16</b> fold → <b>35</b> bulk), <b>6</b> parallel DOM workers, <b>8</b> concurrent HTTP slots, and a 3-tier cache (L0 zero-IPC micro-cache, pre-warmed L1 memory LRU, and auto-evicting L2 IndexedDB).
+      Streams batches over a persistent MV3 <code>chrome.runtime.Port</code> with <b>top-to-bottom visual sorting</b> (<code>rect.top</code>), popup <b>TLS/HTTP2 pre-warming</b>, <b>Turbo Hedged Racing</b> (races backup free engine if primary stalls &gt;850ms), adaptive progressive sizing (<b>6</b> → <b>16</b> → <b>35</b>), and a 3-tier cache.
     </td>
     <td width="50%" valign="top">
       <h3>🛡️ Zero-Break &amp; Memory-Safe DOM</h3>
@@ -79,8 +79,8 @@ Reading the web in your own language shouldn't depend on whether a website chose
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🔄 6 Engines with Zero-Downtime Failover</h3>
-      Runs free out of the box on <b>Google Batch</b> with automatic <code>429</code> and <code>8s</code> timeout failover to <b>Microsoft Edge Translator</b> (native HTML tag mode). Automatically prefers <b>Chrome Built-in On-Device AI</b> when available, plus BYOK support for <b>DeepL</b>, <b>Gemini Flash</b>, and <b>OpenAI / OpenRouter / local Ollama</b>.
+      <h3>🔄 6 Engines + Smart Glossary (5 Domain Packs)</h3>
+      Free <b>Google Batch</b> + <b>Microsoft Edge</b> failover, <b>Chrome Built-in AI</b>, and BYOK (<b>DeepL</b>, <b>Gemini</b>, <b>OpenAI / Ollama</b>). Built-in <b>Smart Glossary</b> shields technical/brand terms or enforces custom <code>source =&gt; target</code> mappings across all 6 engines with 5 curated domain packs + DeepL CSV/JSON import &amp; export.
     </td>
     <td width="50%" valign="top">
       <h3>✨ Aura Glass UI, Manual &amp; Selection Modes</h3>
@@ -172,7 +172,7 @@ LingoFlash uses Chromium's offline CLD3 neural language detector (`chrome.i18n.d
 
 ### Option A: Install Prebuilt ZIP (Fastest)
 
-1. Download the latest `lingoflash-v1.6.3.zip` from [**Releases**](https://github.com/MeTheHan/lingoflash/releases/latest) and extract it.
+1. Download the latest `lingoflash-v1.7.0.zip` from [**Releases**](https://github.com/MeTheHan/lingoflash/releases/latest) and extract it.
 2. Open `chrome://extensions` in Chrome, Edge, Brave, or Arc.
 3. Enable **Developer mode** (top right), click **Load unpacked**, and select the extracted folder.
 4. Visit any webpage and press **`Alt+T`**—or click the toolbar icon to use the **Text** translator.

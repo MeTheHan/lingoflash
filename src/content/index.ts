@@ -122,6 +122,7 @@ if (!prevInstance || !prevInstance.isAlive()) {
     pill?.setEnabled(settings.showStatusPill);
     selectionTranslator.setEnabled(settings.enableSelectionTranslate);
     domEngine.setRevealAnimationEnabled(settings.enableRevealAnimation);
+    domEngine.clearL0Cache();
   }
 
   async function handleStart(overrides?: { targetLang?: string; engine?: EngineId }): Promise<void> {
